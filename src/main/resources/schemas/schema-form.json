@@ -27,13 +27,13 @@
             "title": "Verify host",
             "description": "Of certificate on SSL connection to keycloak host",
             "type": "boolean",
-            "default": false
+            "default": true
         },
         "trustAll": {
             "title": "Trust all",
             "description": "Trust all certificates, including self-signed ones",
             "type": "boolean",
-            "default": true
+            "default": false
         }
     },
     "required": ["keycloakConfiguration", "validateTokenLocally", "verifyHost", "trustAll"]

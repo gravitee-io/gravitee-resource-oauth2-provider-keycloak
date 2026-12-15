@@ -127,6 +127,14 @@ public class OAuth2KeycloakResource extends OAuth2Resource<OAuth2KeycloakResourc
         // Use SSL connection if authorization schema is set to HTTPS
         if (HTTPS_SCHEME.equalsIgnoreCase(introspectionUri.getScheme())) {
             httpClientOptions.setSsl(true).setVerifyHost(configuration().isVerifyHost()).setTrustAll(configuration().isTrustAll());
+            if (configuration().isTrustAll() || !configuration().isVerifyHost()) {
+                log.warn(
+                    "OAuth2 resource for {} is configured with trustAll={} and verifyHost={}: the authorization server certificate is not fully verified",
+                    authorizationServerHost,
+                    configuration().isTrustAll(),
+                    configuration().isVerifyHost()
+                );
+            }
         }
 
         introspectionEndpointAuthorization =
