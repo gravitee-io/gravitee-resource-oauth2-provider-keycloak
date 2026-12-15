@@ -29,9 +29,9 @@ public class OAuth2KeycloakResourceConfiguration implements ResourceConfiguratio
 
     private String userClaim;
 
-    private boolean verifyHost;
+    private boolean verifyHost = true;
 
-    private boolean trustAll = true;
+    private boolean trustAll = false;
 
     public String getKeycloakConfiguration() {
         return keycloakConfiguration;
