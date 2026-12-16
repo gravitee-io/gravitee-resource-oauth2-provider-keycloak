@@ -100,24 +100,36 @@ public class OAuth2KeycloakResourceSslStartupTest {
     public void should_refuse_an_untrusted_server_without_ssl_settings() throws Exception {
         startOverHttps("");
 
-        assertFalse(introspect().isSuccess());
-        wiremock.verify(0, postRequestedFor(urlPathEqualTo(INTROSPECTION_PATH)));
+        assertRefused();
     }
 
     @Test
     public void should_refuse_an_untrusted_certificate_when_only_host_verification_is_disabled() throws Exception {
         startOverHttps(",\"verifyHost\":false");
 
-        assertFalse(introspect().isSuccess());
-        wiremock.verify(0, postRequestedFor(urlPathEqualTo(INTROSPECTION_PATH)));
+        assertRefused();
     }
 
     @Test
     public void should_refuse_a_hostname_mismatch_when_host_verification_is_enabled() throws Exception {
         start("https://127.0.0.1:" + wiremock.httpsPort(), ",\"trustAll\":true,\"verifyHost\":true");
 
-        assertFalse(introspect().isSuccess());
-        wiremock.verify(0, postRequestedFor(urlPathEqualTo(INTROSPECTION_PATH)));
+        assertRefused();
+    }
+
+    @Test
+    public void should_verify_the_hostname_when_host_verification_is_null() throws Exception {
+        start("https://127.0.0.1:" + wiremock.httpsPort(), ",\"trustAll\":true,\"verifyHost\":null");
+
+        assertRefused();
+    }
+
+    @Test
+    public void should_reach_a_hostname_mismatch_when_host_verification_is_disabled() throws Exception {
+        start("https://127.0.0.1:" + wiremock.httpsPort(), ssl(true, false));
+
+        assertTrue(introspect().isSuccess());
+        wiremock.verify(1, postRequestedFor(urlPathEqualTo(INTROSPECTION_PATH)));
     }
 
     @Test
@@ -161,6 +173,11 @@ public class OAuth2KeycloakResourceSslStartupTest {
         start("http://localhost:" + wiremock.port(), ssl(true, false));
 
         assertEquals(List.of(), warnings());
+    }
+
+    private void assertRefused() throws Exception {
+        assertFalse(introspect().isSuccess());
+        wiremock.verify(0, postRequestedFor(urlPathEqualTo(INTROSPECTION_PATH)));
     }
 
     private void assertWarns(boolean trustAll, boolean verifyHost) throws Exception {
