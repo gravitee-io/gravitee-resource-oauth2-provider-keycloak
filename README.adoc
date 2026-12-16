@@ -51,13 +51,13 @@ You can configure the resource with the following options :
 ^.^|X
 |Whether host should be verified during SSL handshake
 ^.^|boolean
-^.^|false
+^.^|true
 
 ^|trustAll
 ^.^|X
 |If all certificates should be accepted during SSL handshake
 ^.^|boolean
-^.^|true
+^.^|false
 
 |===
 
@@ -80,11 +80,11 @@ You can configure the resource with the following options :
                 "policy-enforcer": {}
             }"
         },
-        "validateTokenLocally": true,
-        "verifyHost": false,
-        "trustAll": true
+        "validateTokenLocally": true
 }
 ----
+
+NOTE: Upgrade: resources saved with an earlier version of the form store `verifyHost: false` and `trustAll: true` explicitly. They keep these values and log a warning at startup. Edit them to turn certificate and hostname verification on. An authorization server with a private certificate needs its CA in the gateway's JVM trust store.
 
 === UserInfo only
 
