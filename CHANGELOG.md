@@ -1,3 +1,11 @@
+## [5.0.1](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-keycloak/compare/5.0.0...5.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* keep host verification on when verifyHost is null ([10cb0ae](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-keycloak/commit/10cb0ae19aa3f90f8156b25b6e0530dcc2026516))
+* verify the Keycloak server certificate and hostname by default ([67a2521](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-keycloak/commit/67a2521bd5e70ee230eb334763e907c8714a7730))
+
 # [5.0.0](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-keycloak/compare/4.0.0...5.0.0) (2026-09-14)
 
 
