@@ -15,6 +15,8 @@
  */
 package io.gravitee.resource.oauth2.keycloak.configuration;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import io.gravitee.resource.api.ResourceConfiguration;
 
 /**
@@ -29,6 +31,7 @@ public class OAuth2KeycloakResourceConfiguration implements ResourceConfiguratio
 
     private String userClaim;
 
+    @JsonSetter(nulls = Nulls.SKIP)
     private boolean verifyHost = true;
 
     private boolean trustAll = false;

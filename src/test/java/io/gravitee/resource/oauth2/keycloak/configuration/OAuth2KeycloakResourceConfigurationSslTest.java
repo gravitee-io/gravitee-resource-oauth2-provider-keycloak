@@ -40,6 +40,17 @@ public class OAuth2KeycloakResourceConfigurationSslTest {
     }
 
     @Test
+    public void should_verify_certificates_and_hostname_when_ssl_settings_are_null() throws Exception {
+        OAuth2KeycloakResourceConfiguration configuration = MAPPER.readValue(
+            "{\"keycloakConfiguration\":\"{}\",\"trustAll\":null,\"verifyHost\":null}",
+            OAuth2KeycloakResourceConfiguration.class
+        );
+
+        assertFalse(configuration.isTrustAll());
+        assertTrue(configuration.isVerifyHost());
+    }
+
+    @Test
     public void should_keep_explicit_trust_all_and_disabled_host_verification() throws Exception {
         OAuth2KeycloakResourceConfiguration configuration = MAPPER.readValue(
             "{\"keycloakConfiguration\":\"{}\",\"trustAll\":true,\"verifyHost\":false}",
